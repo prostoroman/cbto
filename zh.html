@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>对俄出口退税测算 · Cross-Border Trade Optimization</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f5f2; --surface:#ffffff; --ink:#191919; --ink-2:#5c5c5c; --line:#e3e1dc;
+  --accent:#0a3d91; --accent-2:#257de0; --accent-soft:#e8f0fc;
+  --s-struct:#a3a3a3; --s-gap:#f47230; --s-kept:#257de0;
+  --good:#008a17; --warn-bg:#fff6e0;
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:dark;--bg:#121212;--surface:#1c1c1c;--ink:#efefef;--ink-2:#a0a0a0;--line:#333;
+  --accent:#8fb6ff;--accent-2:#338ced;--accent-soft:#1d2a40;--s-struct:#6f6f6f;--s-gap:#e76624;--s-kept:#338ced;--good:#0aac23;--warn-bg:#2e2716}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:14px}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand span{color:var(--ink-2);font-weight:400}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.hero{padding-top:56px;padding-bottom:32px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:12px 0 16px;max-width:820px}
+.hero p.lead{font-size:19px;color:var(--ink-2);max-width:760px;margin:0 0 24px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{color:#0b1a33}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:32px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact b{display:block;font-size:26px;line-height:1.1}
+.fact small{color:var(--ink-2);font-size:13px}
+section{padding:40px 0}
+section h2{font-size:28px;margin:0 0 8px}
+section p.sub{color:var(--ink-2);margin:0 0 24px;max-width:780px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px}
+@media (max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+  header.top .wrap{height:auto;min-height:56px;flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}
+  .card{padding:16px}
+  .row2,.kpis{grid-template-columns:1fr}
+  .scen button,.seg button{min-height:44px}
+  input[type=number],select{min-height:44px}
+  table{display:block;max-width:100%;overflow-x:auto}
+  .hbar{grid-template-columns:minmax(110px,1.5fr) 1fr 56px}
+}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.scen button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+.scen button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.scen button[aria-pressed=true]{color:#0b1a33}}
+label.f{display:block;margin:0 0 14px;font-size:14px;color:var(--ink-2)}
+label.f > span{display:block;margin-bottom:4px}
+input[type=number],select{width:100%;padding:9px 10px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details.adv{margin-top:6px;border-top:1px solid var(--line);padding-top:10px}
+details summary{cursor:pointer;font-size:14px;color:var(--accent);font-weight:600}
+.hint{font-size:12px;color:var(--ink-2);margin-top:3px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .v{font-size:clamp(20px,2.3vw,28px);white-space:nowrap;font-weight:700;line-height:1.1}
+.kpi .l{font-size:13px;color:var(--ink-2)}
+.kpi.main{background:var(--accent-soft);border-color:transparent}
+.kpi.main .v{color:var(--accent)}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--line);margin:8px 0 6px;gap:2px}
+.bar div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink-2);font-weight:600;font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.cur td{font-weight:700}
+.note{background:var(--warn-bg);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.steps .card h3{margin:0 0 6px;font-size:17px}
+.steps .card p{margin:0;color:var(--ink-2);font-size:15px}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
+.hbar{display:grid;grid-template-columns:minmax(150px,260px) 1fr 70px;gap:8px;align-items:center;font-size:14px;padding:3px 0;cursor:pointer;border-radius:6px}
+.hbar:hover,.hbar:focus{background:var(--accent-soft);outline:none}
+.hbar .track{height:14px;position:relative}
+.hbar .fill{height:100%;background:var(--accent-2);border-radius:0 4px 4px 0}
+.hbar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.hbar .nm small{color:var(--ink-2)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;max-width:260px;z-index:9}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+ul.clean{margin:0;padding-left:18px}
+ul.clean li{margin:4px 0}
+.clause{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;font-size:14px}
+.clause p{margin:4px 0}
+.clause .zh{color:var(--ink-2)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--ink-2);font-size:13px}
+dialog{border:1px solid var(--line);border-radius:14px;max-width:520px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.seg button{border:0;background:transparent;color:var(--ink);padding:6px 12px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+/* VTB-like corporate styling */
+:root{--bg:#f3f7fa;--surface:#ffffff;--ink:#2f3441;--ink-2:#606981;--line:#d4d7df;
+  --accent:#3261ec;--accent-2:#3261ec;--accent-soft:#e9ecef;--navy:#0a2896;--navy-2:#1134b5;--sky:#3261ec;--btn-h:#1e4bd2;
+  --s-struct:#9eadd4;--s-gap:#3261ec;--warn-bg:#f3f7fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1230;--surface:#131c3f;--ink:#eef1f8;--ink-2:#a8b0c6;--line:#27315a;
+  --accent:#6fc3ff;--accent-2:#33b4ff;--accent-soft:#1a2a5a;--s-struct:#5f6a8a;--s-gap:#33b4ff;--warn-bg:#18244d}}
+body{font-family:"VTB Group UI","Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+header.top{background:#fff;border-bottom:1px solid var(--line);color:var(--ink)}
+header.top .wrap{height:64px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:600}
+.brand .logo{font-weight:800;font-size:24px;letter-spacing:.04em;color:var(--navy);line-height:1}
+.brand .div{width:1px;height:28px;background:var(--line)}
+.brand span{color:var(--ink-2);font-weight:400;font-size:13px}
+nav.links{display:flex;gap:20px;align-items:center;font-size:14px}
+nav.links a{color:var(--ink);text-decoration:none;font-weight:500}
+nav.links a:hover{color:var(--sky)}
+nav.links a.lang{border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+@media (max-width:860px){nav.links a:not(.lang){display:none}}
+.hero-band{background:linear-gradient(90deg,#1134b5 0%,#2353e0 75%);color:#fff}
+.hero-band .hero h1{color:#fff}
+.hero-band .hero p.lead{color:#d6e2ff}
+.hero-band .pill{background:rgba(255,255,255,.14);color:#fff}
+.hero-band .pill a{color:#fff}
+.hero-band .fact{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+.hero-band .fact small{color:#c9d6f5}
+.hero-band .btn{background:#fff;color:#1134b5}
+.hero-band .btn:hover{background:#e9ecef}
+.hero-band .btn.ghost{background:transparent;border-color:#fff;color:#fff}
+.hero{padding-bottom:48px}
+.btn{border-radius:8px;background:var(--sky);color:#fff}
+.btn:hover{background:var(--btn-h)}
+@media (prefers-color-scheme:dark){.btn{color:#fff}}
+.card,.fact,.kpi,.clause,dialog{border-radius:16px}
+.scen button{border-radius:8px}
+.scen button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+input[type=number],input[type=date],select{border-radius:8px;min-height:44px}
+input[type=date]{width:100%;padding:9px 10px;font-size:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.kpi.main{background:linear-gradient(90deg,#1134b5 0%,#2353e0 100%);color:#fff;border:0}
+.kpi.main .v{color:#fff}
+.kpi.main .l{color:#d6e2ff}
+.num{background:var(--sky);color:#fff;border-radius:8px}
+section h2{color:var(--ink)}
+@media (prefers-color-scheme:dark){section h2{color:var(--ink)}}
+section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{background:#fff;color:var(--ink-2);border-top:1px solid var(--line)}
+footer a{color:var(--sky)}
+.fact{min-width:0}.fact small{display:block;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="logo">VTB</span><i class="div"></i><div><div>Cross-Border Trade Optimization</div><span>上海分行 · 中俄贸易 · 原型</span></div></div>
+  <nav class="links"><a href="#calc">退税测算</a><a href="#program">服务</a><a class="lang" href="index.html" lang="ru">Русский</a></nav>
+</div></header>
+<main>
+<div class="hero-band"><div class="wrap hero">
+  <span class="pill">面向对俄出口的中国企业</span>
+  <h1>对俄出口，应享的退税权益都实现了吗？</h1>
+  <p class="lead">出口货物可按规定享受增值税退（免）税，部分工业品适用的退税率最高为13%。借用他人报关单出口、市场采购、从小规模纳税人采购、单证不一致或迟迟未申报，都可能导致应退未退。快速估算贵司在适用情景下每年尚未实现的退税空间，仅供初步评估。</p>
+  <a class="btn" href="#calc">开始测算</a>
+  <div class="facts">
+    <div class="fact"><b>1035亿美元</b><small>2025年中国对俄出口额（联合国Comtrade，中国海关数据）</small></div>
+    <div class="fact"><b>最高13%</b><small>多数工业品的出口退税率</small></div>
+    <div class="fact"><b>境内发货人</b><small>原则上由报关单上的境内发货人申报；符合条件的，可由外综服企业代办退税</small></div>
+  </div>
+</div></div>
+
+<section id="calc"><div class="wrap">
+  <h2>退税测算</h2>
+  <p class="sub">选择出口商品。数据只在本页面计算，不会发送到任何地方。结果为情景估算，不构成税务意见；银行不保证退税结果，退税由企业申报、税务机关审核。</p>
+  <div class="scen" id="scen" role="group" aria-label="商品"></div>
+  <div class="calc">
+    <div class="card">
+      <label class="f"><span>每年对俄出口额（合同币种）</span><input type="number" id="amt" min="0" step="10000" value="1000000"></label>
+      <div class="row2">
+        <label class="f"><span>出口日期</span><input type="date" id="dt"></label>
+        <label class="f"><span>该日适用退税率，%</span><select id="rhs"><option>13</option><option>9</option><option>6</option><option value="0">0（已取消退税）</option></select></label>
+      </div>
+      <div class="hint" id="codes" style="margin:-6px 0 12px"></div>
+      <label class="f"><span>企业类型</span><select id="sup"><option value="trd">外贸企业（免退税）</option><option value="mfg">生产企业（免抵退税）</option></select></label>
+      <label class="f"><span>目前的出口方式</span>
+        <select id="chan">
+          <option value="own">自营出口，退税已足额取得</option>
+          <option value="part" selected>自营出口，但退税未申报、延迟或部分被拒</option>
+          <option value="buy">借用他人报关单出口（买单出口）</option>
+          <option value="small">外贸企业从小规模纳税人采购</option>
+          <option value="mkt">市场采购贸易（1039）</option>
+        </select></label>
+      <label class="f" id="qWrap"><span>应退税额中实际已取得的比例，%</span><input type="number" id="q" min="0" max="100" step="5" value="70"></label>
+      <details class="adv"><summary>更多参数</summary>
+        <div class="row2" style="margin-top:10px">
+          <label class="f"><span>进项增值税税率，%</span><select id="vin"><option>13</option><option>9</option></select></label>
+          <label class="f"><span>成本加成率，%</span><input type="number" id="mar" min="0" max="200" step="1" value="10"></label>
+        </div>
+        <label class="f" id="kwrap"><span>含税材料占生产成本比例，%</span><input type="number" id="kmat" min="0" max="100" step="5" value="70"><div class="hint">仅用于生产企业的粗略估算。</div></label>
+      </details>
+    </div>
+    <div class="card" aria-live="polite">
+      <div class="kpis">
+        <div class="kpi main"><div class="v" id="k1">—</div><div class="l">每年尚未实现的退税空间（情景估算）</div></div>
+        <div class="kpi"><div class="v" id="k2">—</div><div class="l">按政策不予退还的部分</div></div>
+      </div>
+      <table id="cmp"></table>
+      <div class="note" id="note"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="program" class="alt"><div class="wrap">
+  <h2>我们能做什么</h2>
+  <div class="steps">
+    <div class="card"><div class="num">1</div><h3>交易诊断</h3><p>核对合同、报关单、增值税专用发票和收汇，找出退税在哪个环节流失、能否补救。</p></div>
+    <div class="card"><div class="num">2</div><h3>收汇证明材料包</h3><p>银行出具收款证明，并提供“收款—合同—报关单”对应表，便于填写《出口业务收汇情况表》。银行仅证明收款事实；对应关系由企业确认，该表仍为企业申报。</p></div>
+    <div class="card"><div class="num">3</div><h3>直接结算</h3><p>仅接受买方从其自有账户按合同直接付款，不接受第三方或支付代理付款。</p></div>
+    <div class="card"><div class="num">4</div><h3>外综服代办退税</h3><p>对缺乏出口经验的工厂，可由符合适用条件并完成代办退税备案的外贸综合服务企业，按规定协助办理出口退税。</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 style="margin-top:0">双赢</h3>
+    <ul class="clean"><li>在符合适用条件时，转为自营出口并依法取得退税，有助于保住利润、改善回款和单证管理。</li>
+    <li>这部分收益与买方如何分配，由双方协商；银行不向买方披露贵司利润。</li>
+    <li>如退税已足额取得，本工具不评估贵司如何使用这部分退税。</li></ul></div>
+  <p style="margin-top:24px"><button class="btn" id="cta">咨询交易诊断</button></p>
+</div></section>
+</main>
+<footer><div class="wrap">Cross-Border Trade Optimization 原型页面。测算仅供参考，不构成税务或海关意见；银行不保证取得退税。退税率以出口报关单所载出口日期为准，详见 RATES.md（2026年12月22日核对）。生产企业免抵退税按纳税期整体计算，不能将整期抵退归于单笔出口，本页仅为粗略估算。统计数据：联合国Comtrade，申报国为中国，伙伴国为俄罗斯。</div></footer>
+<dialog id="dlg"><h3 style="margin-top:0">试点</h3><p>目前处于研究阶段。如需诊断贵司对俄交易，请联系您的客户经理并说明 Cross-Border Trade Optimization 项目。</p><p class="hint">本页面不收集、不发送任何数据。</p><form method="dialog"><button class="btn">知道了</button></form></dialog>
+<script>
+"use strict";
+const SC=[
+ {hs:"8708",nm:"汽车零部件",cn:"8708999900",r:[["2026-01-01",13]]},
+ {hs:"8517",nm:"智能手机",cn:"8517130000",r:[["2026-01-01",13]]},
+ {hs:"8471",nm:"计算机",cn:"8471490000",r:[["2026-01-01",13]]},
+ {hs:"8429",nm:"工程机械",cn:"8429590000",r:[["2026-01-01",13]]},
+ {hs:"8481",nm:"阀门零件",cn:"8481900000",r:[["2026-01-01",13]]},
+ {hs:"4011",nm:"轮胎",cn:"4011990000",r:[["2026-01-01",13]]},
+ {hs:"6402",nm:"鞋类",cn:"6402990000",r:[["2026-01-01",13]]},
+ {hs:"6204",nm:"服装",cn:"6204490000",r:[["2026-01-01",13]]},
+ {hs:"9405",nm:"灯具零件",cn:"9405990000",r:[["2026-01-01",13]]},
+ {hs:"8703",nm:"3–4升乘用车",cn:"8703241310",r:[["2026-01-01",13]]},
+ {hs:"8507",nm:"锂离子蓄电池",cn:"8507600000",r:[["2026-01-01",9],["2026-04-01",6],["2027-01-01",0]],note:"锂离子蓄电池：2026年4月1日至12月31日退税率6%，2027年1月1日起取消（财政部 税务总局公告2026年第2号）。"}
+];
+const CH={own:"自营出口，足额退税",part:"自营出口，退税不完整",buy:"买单出口",small:"从小规模纳税人采购",mkt:"市场采购（1039）"};
+const $=id=>document.getElementById(id);
+const fmt=(x,d=0)=>x.toLocaleString("zh-CN",{maximumFractionDigits:d,minimumFractionDigits:d});
+const money=x=>Math.abs(x)>=1e4?fmt(x/1e4,1)+" 万":fmt(x,0);
+let cur=0;
+function rateOn(sc,dt){let r=sc.r[0][1];for(const [f,v] of sc.r){if(dt>=f)r=v}return r}
+function params(){return{amt:+$("amt").value||0,v:+$("vin").value,r:+$("rhs").value,m:+$("mar").value||0,mfg:$("sup").value==="mfg",k:+$("kmat").value||0,q:Math.min(100,Math.max(0,+$("q").value||0)),taxable:+$("rhs").value===0}}
+function model(ch,p){const v=p.v/100,F=1+p.m/100,q=p.q/100;let a,b;
+  if(p.taxable){a=F*v;b=0}
+  else if(p.mfg){const r=Math.min(p.r,p.v)/100,iv=p.k/100*v;a=Math.min(iv,F*(v-r));const rec=iv-a;b=ch==="own"?0:ch==="part"?rec*(1-q):rec}
+  else{const r=Math.min(p.r,p.v)/100,re=(ch==="own"?r:ch==="part"?r*q:ch==="small"?Math.min(r,.01):0);a=v-r;b=r-re}
+  const P=p.amt/(F+a+b);return{A:P*a,B:P*b}}
+function setNote(t){$("note").style.display=t.length?"":"none";$("note").innerHTML="";t.forEach((x,i)=>{if(i)$("note").appendChild(document.createElement("br"));$("note").appendChild(document.createTextNode(x))})}
+function render(){const p=params(),ch=$("chan").value,sc=SC[cur];
+  $("codes").textContent="中国海关编码："+sc.cn+"（2026年12月22日核对，具体以10位编码及出口日期为准）";
+  $("kwrap").style.display=p.mfg?"":"none";$("qWrap").style.display=ch==="part"?"":"none";
+  const so=$("chan").querySelector('option[value="small"]');so.disabled=p.mfg;if(p.mfg&&ch==="small")$("chan").value="part";
+  const o=model($("chan").value,p);$("k1").textContent=money(o.B);$("k2").textContent=money(o.A);
+  const ks=Object.keys(CH).filter(k=>!(p.mfg&&k==="small"));
+  $("cmp").innerHTML="<tr><th>出口方式</th><th class='n'>尚未实现的退税空间</th></tr>"+ks.map(k=>`<tr class="${k===$("chan").value?"cur":""}"><td>${CH[k]}</td><td class="n">${money(model(k,p).B)}</td></tr>`).join("");
+  const n=[];if(sc.note)n.push(sc.note);if(p.taxable)n.push("该日退税已取消，属于征税出口，本服务无法改变。");
+  if(p.mfg)n.push("生产企业免抵退税按纳税期、全部销售整体计算，本页按材料占比粗略估算，准确结果需按纳税期数据核对。");
+  if(["buy","mkt","small"].includes($("chan").value))n.push("前提是贵司能够并愿意以自身名义出口并申报退税。");
+  setNote(n)}
+function syncRate(){$("rhs").value=String(rateOn(SC[cur],$("dt").value))}
+function setScen(i){cur=i;syncRate();document.querySelectorAll("#scen button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));render()}
+SC.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.textContent=s.nm;b.addEventListener("click",()=>setScen(i));$("scen").appendChild(b)});
+["amt","rhs","sup","chan","q","vin","mar","kmat"].forEach(id=>$(id).addEventListener("input",render));
+$("dt").addEventListener("input",()=>{syncRate();render()});
+$("cta").addEventListener("click",()=>$("dlg").showModal());
+$("dt").value=new Date().toISOString().slice(0,10);setScen(0);
+</script>
+</body>
+</html>
