@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="data:,">
+<title>Cross-Border Trade Optimization: сколько китайского НДС в цене вашей закупки</title>
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f6f5f2; --surface:#ffffff; --ink:#191919; --ink-2:#5c5c5c; --line:#e3e1dc;
+  --accent:#0a3d91; --accent-2:#257de0; --accent-soft:#e8f0fc;
+  --s-struct:#a3a3a3; --s-gap:#f47230; --s-kept:#257de0;
+  --good:#008a17; --warn-bg:#fff6e0;
+}
+@media (prefers-color-scheme:dark){
+  :root{color-scheme:dark;--bg:#121212;--surface:#1c1c1c;--ink:#efefef;--ink-2:#a0a0a0;--line:#333;
+  --accent:#8fb6ff;--accent-2:#338ced;--accent-soft:#1d2a40;--s-struct:#6f6f6f;--s-gap:#e76624;--s-kept:#338ced;--good:#0aac23;--warn-bg:#2e2716}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{border-bottom:1px solid var(--line);background:var(--surface)}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:56px;font-size:14px}
+.brand{font-weight:700;letter-spacing:.02em}
+.brand span{color:var(--ink-2);font-weight:400}
+.pill{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.hero{padding-top:56px;padding-bottom:32px}
+.hero h1{font-size:clamp(28px,4.4vw,44px);line-height:1.15;margin:12px 0 16px;max-width:820px}
+.hero p.lead{font-size:19px;color:var(--ink-2);max-width:760px;margin:0 0 24px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:8px;padding:12px 20px;font-size:16px;font-weight:600;text-decoration:none;cursor:pointer}
+@media (prefers-color-scheme:dark){.btn{color:#0b1a33}}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:32px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.fact b{display:block;font-size:26px;line-height:1.1}
+.fact small{color:var(--ink-2);font-size:13px}
+section{padding:40px 0}
+section h2{font-size:28px;margin:0 0 8px}
+section p.sub{color:var(--ink-2);margin:0 0 24px;max-width:780px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+.calc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px}
+@media (max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){
+  header.top .wrap{height:auto;min-height:56px;flex-wrap:wrap;gap:8px;padding-top:8px;padding-bottom:8px}
+  .card{padding:16px}
+  .row2,.kpis{grid-template-columns:1fr}
+  .scen button,.seg button{min-height:44px}
+  input[type=number],select{min-height:44px}
+  table{display:block;max-width:100%;overflow-x:auto}
+  .hbar{grid-template-columns:minmax(110px,1.5fr) 1fr 56px}
+}
+.combo{position:relative}
+.combo input{width:100%;padding:9px 34px 9px 10px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23666' fill='none' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 12px center;color:var(--ink);min-height:44px}
+.combo ul{position:absolute;z-index:20;left:0;right:0;top:100%;margin:4px 0 0;padding:4px 0;list-style:none;max-height:320px;overflow:auto;background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 24px rgba(0,20,60,.15)}
+.combo li{display:flex;justify-content:space-between;gap:12px;padding:7px 12px;font-size:14px;cursor:pointer}
+.combo li small{color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.combo li[aria-selected=true],.combo li:hover{background:var(--accent-soft)}
+.combo li.cur{font-weight:700}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.scen button{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer}
+.scen button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+@media (prefers-color-scheme:dark){.scen button[aria-pressed=true]{color:#0b1a33}}
+label.f{display:block;margin:0 0 14px;font-size:14px;color:var(--ink-2)}
+label.f > span{display:block;margin-bottom:4px}
+input[type=number],select{width:100%;padding:9px 10px;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+details.adv{margin-top:6px;border-top:1px solid var(--line);padding-top:10px}
+details summary{cursor:pointer;font-size:14px;color:var(--accent);font-weight:600}
+.hint{font-size:12px;color:var(--ink-2);margin-top:3px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpi .v{font-size:clamp(20px,2.3vw,28px);white-space:nowrap;font-weight:700;line-height:1.1}
+.kpi .l{font-size:13px;color:var(--ink-2)}
+.kpi.main{background:var(--accent-soft);border-color:transparent}
+.kpi.main .v{color:var(--accent)}
+.bar{display:flex;height:22px;border-radius:4px;overflow:hidden;background:var(--line);margin:8px 0 6px;gap:2px}
+.bar div{height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--ink-2)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink-2);font-weight:600;font-size:13px}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.cur td{font-weight:700}
+.note{background:var(--warn-bg);border-radius:10px;padding:10px 12px;font-size:13px;margin-top:14px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+.steps .card h3{margin:0 0 6px;font-size:17px}
+.steps .card p{margin:0;color:var(--ink-2);font-size:15px}
+.num{display:inline-flex;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);align-items:center;justify-content:center;font-weight:700;margin-bottom:8px}
+.hbar{display:grid;grid-template-columns:minmax(150px,260px) 1fr 70px;gap:8px;align-items:center;font-size:14px;padding:3px 0;cursor:pointer;border-radius:6px}
+.hbar:hover,.hbar:focus{background:var(--accent-soft);outline:none}
+.hbar .track{height:14px;position:relative}
+.hbar .fill{height:100%;background:var(--accent-2);border-radius:0 4px 4px 0}
+.hbar .val{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.hbar .nm small{color:var(--ink-2)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:6px;opacity:0;transition:opacity .1s;max-width:260px;z-index:9}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+ul.clean{margin:0;padding-left:18px}
+ul.clean li{margin:4px 0}
+.clause{border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;font-size:14px}
+.clause p{margin:4px 0}
+.clause .zh{color:var(--ink-2)}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--ink-2);font-size:13px}
+dialog{border:1px solid var(--line);border-radius:14px;max-width:520px;background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:10px}
+.seg button{border:0;background:transparent;color:var(--ink);padding:6px 12px;cursor:pointer;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+/* VTB-like corporate styling */
+:root{--bg:#f3f7fa;--surface:#ffffff;--ink:#2f3441;--ink-2:#606981;--line:#d4d7df;
+  --accent:#3261ec;--accent-2:#3261ec;--accent-soft:#e9ecef;--navy:#0a2896;--navy-2:#1134b5;--sky:#3261ec;--btn-h:#1e4bd2;
+  --s-struct:#9eadd4;--s-gap:#3261ec;--warn-bg:#f3f7fa}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1230;--surface:#131c3f;--ink:#eef1f8;--ink-2:#a8b0c6;--line:#27315a;
+  --accent:#6fc3ff;--accent-2:#33b4ff;--accent-soft:#1a2a5a;--s-struct:#5f6a8a;--s-gap:#33b4ff;--warn-bg:#18244d}}
+body{font-family:"VTB Group UI","Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+header.top{background:#fff;border-bottom:1px solid var(--line);color:var(--ink)}
+header.top .wrap{height:64px}
+.brand{display:flex;align-items:center;gap:12px;color:var(--navy);font-weight:600}
+.brand .logo{font-weight:800;font-size:24px;letter-spacing:.04em;color:var(--navy);line-height:1}
+.brand .div{width:1px;height:28px;background:var(--line)}
+.brand span{color:var(--ink-2);font-weight:400;font-size:13px}
+nav.links{display:flex;gap:20px;align-items:center;font-size:14px}
+nav.links a{color:var(--ink);text-decoration:none;font-weight:500}
+nav.links a:hover{color:var(--sky)}
+nav.links a.lang{border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+@media (max-width:860px){nav.links a:not(.lang){display:none}}
+.hero-band{background:linear-gradient(90deg,#1134b5 0%,#2353e0 75%);color:#fff}
+.hero-band .hero h1{color:#fff}
+.hero-band .hero p.lead{color:#d6e2ff}
+.hero-band .pill{background:rgba(255,255,255,.14);color:#fff}
+.hero-band .pill a{color:#fff}
+.hero-band .fact{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.22);color:#fff}
+.hero-band .fact small{color:#c9d6f5}
+.hero-band .btn{background:#fff;color:#1134b5}
+.hero-band .btn:hover{background:#e9ecef}
+.hero-band .btn.ghost{background:transparent;border-color:#fff;color:#fff}
+.hero{padding-bottom:48px}
+.btn{border-radius:8px;background:var(--sky);color:#fff}
+.btn:hover{background:var(--btn-h)}
+@media (prefers-color-scheme:dark){.btn{color:#fff}}
+.card,.fact,.kpi,.clause,dialog{border-radius:16px}
+.scen button{border-radius:8px}
+.scen button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:#fff}
+input[type=number],input[type=date],select{border-radius:8px;min-height:44px}
+input[type=date]{width:100%;padding:9px 10px;font-size:16px;border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.kpi.main{background:linear-gradient(90deg,#1134b5 0%,#2353e0 100%);color:#fff;border:0}
+.kpi.main .v{color:#fff}
+.kpi.main .l{color:#d6e2ff}
+.num{background:var(--sky);color:#fff;border-radius:8px}
+section h2{color:var(--ink)}
+@media (prefers-color-scheme:dark){section h2{color:var(--ink)}}
+section.alt{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+footer{background:#fff;color:var(--ink-2);border-top:1px solid var(--line)}
+footer a{color:var(--sky)}
+.fact{min-width:0}.fact small{display:block;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="brand"><span class="logo">ВТБ</span><i class="div"></i><div><div>Cross-Border Trade Optimization</div><span>Шанхайский филиал · торговля КНР ↔ РФ · прототип</span></div></div>
+  <nav class="links"><a href="#calc">Калькулятор</a><a href="#data">Статистика</a><a href="#program">Программа</a><a class="lang" href="zh.html" lang="zh">中文</a></nav>
+</div></header>
+
+<main>
+<div class="hero-band"><div class="wrap hero">
+  <span class="pill">Для российских импортёров · <a href="zh.html" lang="zh">中国出口企业请点这里</a></span>
+  <h1>Сколько китайского НДС спрятано в цене ваших закупок?</h1>
+  <p class="lead">Китай возвращает экспортёру до 13% НДС. Если поставщик возврат не получает, часть поставщиков включает этот налог в цену, и в России на него начисляется ещё 22% ввозного НДС. Посчитайте за минуту на типовых сценариях торговли КНР → РФ.</p>
+  <a class="btn" href="#calc">Посчитать свою закупку</a>
+  <a class="btn ghost" href="#data" style="margin-left:8px">Что Китай везёт в Россию</a>
+  <div class="facts">
+    <div class="fact"><b>103,5 млрд $</b><small>экспорт КНР в РФ за 2025 год, UN Comtrade (данные таможни КНР)</small></div>
+    <div class="fact"><b>до 13%</b><small>ставка возврата экспортного НДС в КНР по большинству промышленных товаров</small></div>
+    <div class="fact"><b>+2,86 на 100</b><small>российский НДС 22% на 13 невозмещённых единиц китайского налога</small></div>
+    <div class="fact"><b>53%</b><small>экспорта КНР в РФ в 2025 году приходится на группы 84, 85, 87: машины, электроника, транспорт</small></div>
+  </div>
+</div></div>
+
+<section id="calc"><div class="wrap">
+  <h2>Калькулятор закупки</h2>
+  <p class="sub">Выберите, что вы закупаете. Сценарии построены по крупнейшим товарным группам экспорта КНР в РФ за 2025 год. Расчёт идёт от цены в инвойсе поставщика, данные никуда не отправляются.</p>
+  <div class="scen" id="scen" role="group" aria-label="Сценарии"></div>
+  <div class="calc">
+    <div class="card">
+      <label class="f"><span>Товарная группа (HS2) — по объёму экспорта КНР в РФ за 2025 год</span>
+        <div class="combo"><input id="hsq" type="text" role="combobox" aria-expanded="false" aria-controls="hsl" aria-autocomplete="list" autocomplete="off" placeholder="Поиск по коду или названию"><ul id="hsl" role="listbox" hidden></ul></div></label>
+      <label class="f"><span>Закупки в год по этому товару, в валюте контракта</span><input type="number" id="amt" min="0" step="10000" value="1000000"></label>
+      <div class="row2">
+        <label class="f"><span>Дата отгрузки</span><input type="date" id="dt"></label>
+        <label class="f"><span>Ставка возврата НДС на эту дату, %</span>
+          <select id="rhs"><option>13</option><option>9</option><option>6</option><option value="0">0 (возврат отменён)</option></select></label>
+      </div>
+      <div class="hint" id="codes" style="margin:-6px 0 12px"></div>
+      <div class="row2">
+        <label class="f"><span>Пошлина РФ, % от стоимости</span><input type="number" id="duty" min="0" max="100" step="0.5" value="0" placeholder="по ЕТТ ЕАЭС"></label>
+        <label class="f" id="eurWrap"><span>Курс EUR в валюте контракта</span><input type="number" id="eur" min="0" step="0.01" placeholder="например, 1,05"></label>
+      </div>
+      <label class="f" id="qtyWrap"><span id="qtyLbl">Количество в год</span><input type="number" id="qty" min="0" step="1" placeholder="нужно для минимальной пошлины"><div class="hint" id="dutyHint"></div></label>
+      <div class="only-scn">
+        <label class="f"><span>Кто ваш поставщик</span>
+          <select id="sup"><option value="trd">Торговая компания (закупает у завода)</option><option value="mfg">Завод-производитель</option></select></label>
+        <label class="f"><span>Как поставщик оформляет экспорт</span>
+          <select id="chan">
+            <option value="unk">Не знаю: показать все варианты</option>
+            <option value="own">Экспортирует от своего имени и получает возврат полностью</option>
+            <option value="part">От своего имени, но возврат заявлен не полностью, с задержкой или частично отказан</option>
+            <option value="buy">Отгружает по чужим документам (买单出口)</option>
+            <option value="small">Торговая компания закупает у малого налогоплательщика</option>
+            <option value="mkt">Рыночная закупка, режим 1039 (免税不退)</option>
+          </select></label>
+        <label class="f" id="qWrap"><span>Какая доля положенного возврата фактически получена, %</span><input type="number" id="q" min="0" max="100" step="5" value="70"></label>
+        <label class="f"><span>Ваша доля выгоды при переходе на прямой экспорт, %</span><input type="number" id="pass" min="0" max="100" step="10" value="50">
+          <div class="hint">Как стороны договорятся поделить возвращённый налог: 50% — поровну, 100% — весь в цене для вас.</div></label>
+      </div>
+      <label class="f"><span>Ваш налоговый режим в РФ</span>
+        <select id="ded"><option value="1">Есть право на вычет ввозного НДС (ОСНО)</option><option value="0">Нет права на вычет (УСН с НДС 5/7%, освобождение)</option></select></label>
+      <details class="adv"><summary>Дополнительно</summary>
+        <div class="row2" style="margin-top:10px">
+          <label class="f"><span>НДС КНР на закупку поставщика, %</span><select id="vin"><option>13</option><option>9</option></select></label>
+          <label class="f"><span>Наценка поставщика к себестоимости, %</span><input type="number" id="mar" min="0" max="200" step="1" value="10"></label>
+        </div>
+        <label class="f" id="kwrap"><span>Доля материалов с НДС в себестоимости завода, %</span><input type="number" id="kmat" min="0" max="100" step="5" value="70"><div class="hint">Только для завода (免抵退), грубая оценка без данных налогового периода.</div></label>
+        <label class="f"><span>Ввозной НДС РФ, %</span><select id="vru"><option>22</option><option>10</option></select></label>
+      </details>
+    </div>
+    <div class="card only-scn" aria-live="polite">
+      <div class="kpis">
+        <div class="kpi main"><div class="v" id="k1">—</div><div class="l">Сценарная оценка: потенциал перехода на прямой экспорт с возвратом, в год</div><div class="l" id="k1s" style="margin-top:4px"></div></div>
+        <div class="kpi"><div class="v" id="k2">—</div><div class="l">Китайский НДС в вашей цене, в год</div></div>
+        <div class="kpi"><div class="v" id="k3">—</div><div class="l">Российские пошлина и НДС, начисленные на него</div></div>
+        <div class="kpi"><div class="v" id="k4">—</div><div class="l">Доля китайского НДС в инвойсе</div></div>
+      </div>
+      <div class="hint" style="margin:-8px 0 14px">Это сценарий, а не экономия: она появится, только если поставщик перейдёт на прямой экспорт и новая котировка будет ниже текущей. Банк не гарантирует возврат: его заявляет поставщик, решение принимает налоговая КНР.</div>
+      <div style="font-size:14px;font-weight:600">Из чего состоит китайский НДС в цене</div>
+      <div class="bar" id="bar" role="img"></div><div class="hint" id="barMsg" style="display:none">Выберите способ экспорта, чтобы увидеть структуру. Ниже — все варианты для этого товара.</div>
+      <div class="legend" id="lgd">
+        <span><i style="background:var(--s-struct)"></i>Не возвращается по закону</span>
+        <span><i style="background:var(--s-gap)"></i>Теряется из-за способа экспорта или неполного возврата</span>
+      </div>
+      <table style="margin-top:14px" id="brk"></table>
+      <div id="cmpWrap" style="margin-top:18px">
+        <div style="font-size:14px;font-weight:600;margin-bottom:4px">Сравнение способов экспорта для этого товара</div>
+        <table id="cmp"></table>
+      </div>
+      <div class="note" id="note"></div>
+      <div class="hint" style="margin-top:10px">Не учтены утилизационный сбор, акцизы, антидемпинговые и специальные пошлины, фрахт. <a href="RATES.md">Проверенные ставки, коды и ограничения по сценариям</a>.</div>
+    </div>
+  </div>
+</div></section>
+
+<section class="alt"><div class="wrap">
+  <h2>Откуда берётся переплата</h2>
+  <p class="sub">Механика одинакова для любого товара. Цифры на 100 единиц себестоимости без наценки и пошлины.</p>
+  <div class="steps">
+    <div class="card"><div class="num">1</div><h3>Поставщик платит 13% НДС</h3><p>Покупает сырьё и комплектующие с НДС. Экспорт в КНР облагается по нулевой ставке, налог можно вернуть.</p></div>
+    <div class="card"><div class="num">2</div><h3>Возврат получает только отправитель по декларации</h3><p>Если товар ушёл по чужим документам, через рыночную закупку или без 专用发票, возврата нет. 13 единиц налога остаются в цене: 113 вместо 100.</p></div>
+    <div class="card"><div class="num">3</div><h3>В России налог облагается ещё раз</h3><p>Ввозной НДС 22% считается от 113, а не от 100. Без права вычета вы платите 137,9 вместо 122, то есть на 13% больше.</p></div>
+  </div>
+</div></section>
+
+<section id="data"><div class="wrap">
+  <h2>Что Китай везёт в Россию</h2>
+  <p class="sub">Крупнейшие товарные позиции (HS4) экспорта КНР в РФ за 2025 год, млн USD. Источник: UN Comtrade, данные таможни КНР. Нажмите на строку со сценарием или на группу HS2, чтобы открыть её в калькуляторе.</p>
+  <div class="seg" role="group" aria-label="Уровень детализации"><button id="lvl4" aria-pressed="true">Позиции HS4</button><button id="lvl2" aria-pressed="false">Группы HS2</button></div>
+  <div class="card"><div id="chart"></div>
+    <div class="hint" style="margin-top:10px">Итого экспорт КНР в РФ: 2023 — 110,9 млрд $; 2024 — 115,3 млрд $; 2025 — 103,5 млрд $ (UN Comtrade). За январь–ноябрь 2026 года, по публикациям таможни КНР, — 121,5 млрд $ (+32,5% год к году). Код 9999 (4,1 млрд $ в 2025 году) — товары без детализации.</div>
+  </div>
+  <div id="tip" role="tooltip"></div>
+</div></section>
+
+<section id="program" class="alt"><div class="wrap">
+  <h2>Что даёт программа</h2>
+  <p class="sub">Cross-Border Trade Optimization помогает участникам законной торговли КНР ↔ РФ снизить полную стоимость закупки и привести в порядок документы и расчёты.</p>
+  <div class="steps">
+    <div class="card"><div class="num">1</div><h3>Диагностика сделки</h3><p>С согласия клиента сверяем декларацию, поступление выручки и специальный счёт-фактуру НДС. Показываем незаявленные возвраты, сроки и расхождения кодов HS.</p></div>
+    <div class="card"><div class="num">2</div><h3>Пакет подтверждения выручки</h3><p>Справка о поступлениях и таблица «платёж — контракт — декларация» для налоговой формы. Банк подтверждает только факт поступления; привязку указывает клиент, форма остаётся его декларацией.</p></div>
+    <div class="card"><div class="num">3</div><h3>Калькулятор и оговорки</h3><p>Сценарная оценка налога в цене и образцы оговорок EN/中文: поставщик — отправитель по декларации, единые данные в документах, прямая оплата.</p></div>
+    <div class="card"><div class="num">4</div><h3>Прямые расчёты</h3><p>Только прямой платёж покупателя по контракту внутри группы ВТБ, без платёжных агентов и третьих стран; в назначении — номера контракта и декларации.</p></div>
+    <div class="card"><div class="num">5</div><h3>Партнёр по возврату</h3><p>Для заводов без опыта экспорта — оформление через внешнеторгового оператора (外综服, 代办退税); возврат приходит на счёт производителя.</p></div>
+  </div>
+  <div class="card" style="margin-top:16px"><h3 style="margin-top:0">Главный сценарий: выигрывают обе стороны</h3>
+    <p style="margin:0 0 8px">Программа нацелена на случаи, когда положенный возврат теряется по исправимым причинам: не заявлен, задерживается или получен частично, экспорт идёт по чужой декларации, в документах ошибки. Переход из режима 1039 или от закупки у малых налогоплательщиков имеет смысл, только если у поставщика есть реальная альтернатива и новая цена с учётом всех расходов ниже прежней. Полученный возврат — новые деньги, и стороны делят их в цене.</p>
+    <ul class="clean"><li><b>Поставщику</b>: законный возврат, выше маржа, понятный документооборот и прямой платёж по контракту.</li>
+    <li><b>Покупателю</b>: ниже цена и меньше российского НДС сверху.</li>
+    <li>Если поставщик уже получает возврат, банк не оценивает его маржу: как учитывать возврат в цене, решают стороны.</li></ul></div>
+  <div class="cols" style="margin-top:16px">
+    <div class="card"><h3 style="margin-top:0">Для кого</h3><ul class="clean">
+      <li><b>Российский импортёр</b>: финансовый директор и закупщик компании, которая регулярно покупает в КНР машины, электронику, автокомпоненты, одежду и обувь. Платит переплату и решает, у кого закупать.</li>
+      <li><b>Китайский поставщик</b>: экспортёр, который теряет возврат из-за схемы отгрузки или документов. Для него программа — способ сохранить маржу и быстрее получать деньги, а не скидка покупателю.</li>
+      <li><b>Клиентский менеджер банка</b>: инструмент первого разговора с клиентом о сделках КНР ↔ РФ.</li></ul></div>
+    <div class="card"><h3 style="margin-top:0">Чего мы не делаем</h3><ul class="clean">
+      <li>Не обещаем возврат и налоговый результат: возврат заявляет экспортёр, решение принимает налоговая КНР.</li>
+      <li>Не работаем с отменённым по закону возвратом, фиктивным экспортом и недостоверными документами.</li>
+      <li>Не даём индивидуальных налоговых консультаций: только через профильного специалиста.</li></ul></div>
+  </div>
+  <p style="margin-top:24px"><button class="btn" id="cta">Обсудить диагностику сделки</button></p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Образцы оговорок в контракт</h2>
+  <p class="sub">Образцы для обсуждения с юристом, без автоподстановки: код HS КНР (10 знаков), ставку и сроки стороны вписывают сами. Для перехода на прямой экспорт согласуйте отдельную цену; раскрывать маржу поставщика не требуется.</p>
+  <div class="card"><div id="clauses"></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Как считается</h2>
+  <div class="card" style="font-size:15px">
+    <p style="margin-top:0"><b>Сценарная оценка.</b> Цена в инвойсе раскладывается так: <b>инвойс = себестоимость × (1 + наценка) + A + B</b>, где</p>
+    <ul class="clean">
+      <li><b>A</b> — НДС, не возвращаемый по закону: себестоимость × (ставка НДС − ставка возврата на дату отгрузки). Устранить нельзя.</li>
+      <li><b>B</b> — налог, теряемый из-за способа экспорта: себестоимость × (ставка возврата − фактическая ставка). Отгрузка по чужим документам и режим 1039 дают 0, закупка у малого налогоплательщика — не выше 1%, неполный или отложенный возврат — ставка × полученная доля.</li>
+      <li>Как поставщик распоряжается полученным возвратом, калькулятор не оценивает: это его маржа и предмет переговоров сторон.</li>
+      <li><b>Завод (免抵退)</b>: грубая оценка. A = min(входящий НДС, FOB × (НДС − ставка возврата)), входящий НДС = себестоимость × доля материалов × НДС. На деле возврат и зачёт считаются за налоговый период по всем продажам завода, и весь зачёт периода нельзя привязать к одной поставке.</li>
+      <li>Если возврат на дату отгрузки отменён (征税), поставщик платит НДС с экспортной выручки: инвойс = себестоимость × (1 + наценка) × (1 + НДС). Это законная надбавка, а не предмет услуги.</li>
+      <li>Российские платежи на китайский налог = изменение пошлины + ввозной НДС 22% на (налог + изменение пошлины). Пошлина за единицу (обувь) от цены не зависит; при минимальной пошлине считается разница пошлин до и после, для неё нужны количество и курс EUR.</li>
+      <li>Потенциал перехода = B, делится между сторонами по заданной доле. Это сценарий: экономия появляется, только если поставщик перейдёт на прямой экспорт и новая котировка будет ниже текущей.</li>
+    </ul>
+    <p>Коды КНР и ЕАЭС, ставки и источники — <a href="RATES.md">RATES.md</a> (проверено 22.12.2026). Не учтены фрахт, утилизационный сбор, акцизы, антидемпинговые пошлины и курсовые разницы.</p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  Прототип лендинга инициативы Cross-Border Trade Optimization. Расчёты иллюстративны и не являются налоговой консультацией; банк не гарантирует получение возврата. Статистика: UN Comtrade (comtradeplus.un.org), отчитывающаяся страна — Китай, партнёр — Россия, экспорт, HS, годовые данные 2023–2025, выгрузка 21.12.2026. Ставки: КНР — 增值税法, 财政部 税务总局公告2026年第2号; РФ — 425-ФЗ (НДС 22% с 01.01.2026).
+</div></footer>
+
+<dialog id="dlg">
+  <h3 style="margin-top:0">Пилот программы</h3>
+  <p>Сейчас идёт исследовательский этап. Чтобы обсудить диагностику ваших сделок, обратитесь к своему клиентскому менеджеру и назовите программу Cross-Border Trade Optimization.</p>
+  <p class="hint">Прототип не собирает и не отправляет данные.</p>
+  <form method="dialog"><button class="btn">Понятно</button></form>
+</dialog>
+
+<script>
+"use strict";
+const H4=[
+ ["8703","Легковые автомобили",8463,15210],
+ ["8517","Смартфоны и телеком-оборудование",3031,4065],
+ ["8471","Компьютеры",2232,3172],
+ ["8429","Бульдозеры, экскаваторы, погрузчики",2078,2152],
+ ["8708","Автокомпоненты",1950,2646],
+ ["8481","Краны, клапаны, арматура",1560,1388],
+ ["4011","Шины",1353,1475],
+ ["8479","Машины специального назначения",1331,null],
+ ["8516","Бытовые электроприборы",1270,1407],
+ ["8528","Мониторы и телевизоры",1111,1219],
+ ["6402","Обувь из резины и пластика",1086,1202],
+ ["8419","Теплообменное оборудование",1065,null],
+ ["8413","Насосы",1017,null],
+ ["8414","Компрессоры и вентиляторы",1013,null],
+ ["2818","Оксид алюминия",990,null],
+ ["8415","Кондиционеры",959,null],
+ ["6403","Обувь кожаная",916,831],
+ ["8704","Грузовые автомобили",890,null],
+ ["8504","Трансформаторы, блоки питания",848,null],
+ ["9405","Светильники",809,849],
+ ["8507","Аккумуляторы",696,491]
+];
+const H2=[["84","Машины и оборудование",26628,27289],["85","Электрооборудование и электроника",14779,15950],["87","Транспортные средства",13108,25484],["39","Пластмассы и изделия",4157,4420],["99","Без детализации",4061,1407],["90","Приборы, медтехника",3455,3208],["73","Изделия из чёрных металлов",3068,2566],["29","Органическая химия",2822,2797],["64","Обувь",2783,2959],["40","Каучук, шины",1949,2074],["61","Одежда трикотажная",1912,1826],["62","Одежда текстильная",1777,1635],["94","Мебель, светильники",1625,1625],["95","Игрушки, спорттовары",1550,1638],["28","Неорганическая химия",1459,1495]];
+// Scenario reference: codes and rates from landing/RATES.md (checked 2026-12-22). r = rebate schedule [fromDate, rate].
+const SC=[
+ {hs:"8708",nm:"Автокомпоненты",cn:"8708999900",eaeu:"8708999709",r:[["2026-01-01",13]],du:{pct:5},v25:1950},
+ {hs:"8517",nm:"Смартфоны",cn:"8517130000",eaeu:"8517130000",r:[["2026-01-01",13]],du:{pct:0},v25:3031},
+ {hs:"8471",nm:"Компьютеры",cn:"8471490000",eaeu:"8471490000",r:[["2026-01-01",13]],du:{pct:0},v25:2232},
+ {hs:"8429",nm:"Спецтехника",cn:"8429590000",eaeu:"8429590000",r:[["2026-01-01",13]],du:{pct:5},v25:2078,note:"Отдельные сельскохозяйственные машины в 8429 имеют ставку возврата 9%."},
+ {hs:"8481",nm:"Трубопроводная арматура",cn:"8481900000",eaeu:"8481900000",r:[["2026-01-01",13]],du:{pct:6},v25:1560,note:"Код 8481900000 — части арматуры; для готовых кранов и клапанов код и пошлина могут отличаться."},
+ {hs:"4011",nm:"Шины",cn:"4011990000",eaeu:"4011990000",r:[["2026-01-01",13]],du:{pct:5},v25:1353},
+ {hs:"6402",nm:"Обувь",cn:"6402990000",eaeu:"6402990000",r:[["2026-01-01",13]],du:{pct:0,spec:0.34,unit:"пар"},v25:2600,note:"Обувь — сумма 6402–6404. Пошлина 0,34 EUR за пару не зависит от цены, поэтому снижение цены её не меняет."},
+ {hs:"6204",nm:"Одежда",cn:"6204490000",eaeu:"6204490000",r:[["2026-01-01",13]],du:{pct:10,min:4,unit:"кг"},v25:3689,note:"Одежда — группы 61 и 62 вместе; код — женские платья. Пошлина 10%, но не менее 4 EUR за кг."},
+ {hs:"9405",nm:"Светильники",cn:"9405990000",eaeu:"9405990000",r:[["2026-01-01",13]],du:{pct:20},v25:809,note:"Код 9405990000 — части светильников; для готовых светильников код может отличаться."},
+ {hs:"8703",nm:"Легковые авто 3–4 л (без акциза и утильсбора)",cn:"8703241310",eaeu:"8703241098",r:[["2026-01-01",13]],du:{pct:12.5},v25:8463,note:"Новый легковой автомобиль 3–4 л: акциз и утилизационный сбор не учтены, полная стоимость ввоза будет выше. Код КНР — малое пассажирское транспортное средство до 9 мест; код ЕАЭС — прочие новые автомобили более 3000 см³, пошлина 12,5%."},
+ {hs:"8507",nm:"Аккумуляторы",cn:"8507600000",eaeu:"8507600000",r:[["2026-01-01",9],["2026-04-01",6],["2027-01-01",0]],du:{pct:0},v25:696,note:"Литий-ионные аккумуляторы: возврат 6% с 01.04.2026 по 31.12.2026, с 01.01.2027 отменён (公告2026年第2号). Ставку определяет дата экспорта в декларации; при 0% экспорт облагается, надбавка законна и сервисом не устраняется."}
+];
+const HS2=[["84","Машины и оборудование",26628],["85","Электрооборудование и электроника",14779],["87","Транспортные средства",13108],["39","Пластмассы и изделия",4157],["99","Без детализации",4061],["90","Оптика, приборы, медтехника",3455],["73","Изделия из чёрных металлов",3068],["29","Органическая химия",2822],["64","Обувь",2783],["40","Каучук, резина, шины",1949],["61","Одежда трикотажная",1912],["62","Одежда текстильная",1777],["94","Мебель, светильники",1625],["95","Игрушки, спорттовары",1550],["28","Неорганическая химия",1459],["82","Инструменты, ножевые изделия",1232],["72","Чёрные металлы",1077],["38","Прочая химическая продукция",1000],["48","Бумага и картон",905],["96","Разные готовые изделия",870],["42","Изделия из кожи, сумки",769],["83","Прочие изделия из металлов",744],["08","Фрукты и орехи",602],["54","Химические нити",594],["69","Керамика",563],["76","Алюминий и изделия",522],["63","Прочие текстильные изделия",491],["70","Стекло и изделия",449],["32","Красители, краски",409],["34","Мыло, моющие средства",401],["07","Овощи",401],["55","Химические волокна",388],["91","Часы",385],["68","Изделия из камня и цемента",362],["59","Технические ткани",348],["60","Трикотажные полотна",334],["20","Переработанные овощи и фрукты",319],["33","Косметика, эфирные масла",292],["35","Белки, клеи, ферменты",283],["24","Табак",271],["03","Рыба и морепродукты",265],["89","Суда",256],["88","Летательные аппараты",203],["74","Медь и изделия",198],["56","Вата, нетканые материалы, канаты",186],["02","Мясо",175],["21","Разные пищевые продукты",173],["86","Железнодорожный транспорт",170],["81","Прочие недрагоценные металлы",164],["27","Топливо и нефтепродукты",161],["OTH","Прочие группы (47)",2363]];
+let gen=null; // generic chapter selection without a scenario
+function scen(){return gen||SC[cur]}
+function chOf(sc){return sc.hs.length>=2&&sc.hs!=="OTH"?sc.hs.slice(0,2):"OTH"}
+const CH={own:"От своего имени, возврат полностью",part:"От своего имени, возврат неполный или с задержкой",buy:"По чужим документам (买单出口)",small:"Через малого налогоплательщика",mkt:"Режим 1039 (免税不退)"};
+const $=id=>document.getElementById(id);
+const fmt=(x,d=0)=>x.toLocaleString("ru-RU",{maximumFractionDigits:d,minimumFractionDigits:d});
+const money=x=>Math.abs(x)>=1e6?fmt(x/1e6,2)+" млн":Math.abs(x)>=1e4?fmt(x/1e3,0)+" тыс.":fmt(x,0);
+let cur=0;
+function rateOn(sc,dt){let r=sc.r[0][1];for(const [f,v] of sc.r){if(dt>=f)r=v}return r}
+function effRate(ch,r,q){return ch==="own"?r:ch==="part"?r*q:ch==="small"?Math.min(r,1):0}
+function chans(p){return Object.keys(CH).filter(k=>!(p.mfg&&k==="small"))}
+// Duty: ad valorem with optional minimum or specific rate per unit (EUR). Returns null if a needed input is missing.
+function dutyFn(p){const du=scen().du,pct=p.d/100;if($("duty").value==="")return null;
+  if(du.spec)return x=>pct*x; // specific duty does not depend on price: its change is zero
+  if(du.min){if(!(p.qty>0&&p.eur>0))return null;const mn=du.min*p.qty*p.eur;return x=>Math.max(pct*x,mn)}
+  return x=>pct*x}
+function dDuty(f,V,h){return f(V)-f(Math.max(0,V-h))}
+function model(ch,p){
+  const v=p.v/100,m=p.m/100,F=1+m,q=p.q/100;
+  let a,b;
+  if(p.taxable){a=F*v;b=0;}
+  else if(p.mfg){const r=Math.min(p.r,p.v)/100,iv=p.k/100*v;a=Math.min(iv,F*(v-r));const rec=iv-a;
+    b=ch==="own"?0:ch==="part"?rec*(1-q):rec;}
+  else{const r=Math.min(p.r,p.v)/100,re=effRate(ch,Math.min(p.r,p.v),q)/100;a=v-r;b=r-re;}
+  const P=p.amt/(F+a+b),A=P*a,B=P*b,H=A+B,s=p.s/100,vr=p.vru/100,f=dutyFn(p);
+  const ru=f?(H+dDuty(f,p.amt,H))*vr+dDuty(f,p.amt,H):null;
+  const buyer=f?(s*B+dDuty(f,p.amt,s*B))*(p.ded?1:(1+vr)):null;
+  return {P,A,B,H,ru,pot:B,buyer,seller:(1-s)*B,share:p.amt?H/p.amt:0};
+}
+function params(){return{amt:+$("amt").value||0,v:+$("vin").value,r:+$("rhs").value,m:+$("mar").value||0,s:Math.min(100,Math.max(0,+$("pass").value||0)),d:+$("duty").value||0,vru:+$("vru").value,ded:$("ded").value==="1",mfg:$("sup").value==="mfg",k:Math.min(100,Math.max(0,+$("kmat").value||0)),q:Math.min(100,Math.max(0,+$("q").value||0)),qty:+$("qty").value||0,eur:+$("eur").value||0,taxable:+$("rhs").value===0};}
+const rng=(xs,f)=>{const lo=f(Math.min(...xs)),hi=f(Math.max(...xs));if(lo===hi)return hi;const u=(hi.match(/ (тыс\.|млн)$|%$/)||[""])[0];return (u&&lo.endsWith(u)?lo.slice(0,-u.length):lo)+"–"+hi};
+const NEED="нужны данные";
+function setNote(id,notes){$(id).style.display=notes.length?"":"none";$(id).innerHTML="";notes.forEach((t,i)=>{if(i)$(id).appendChild(document.createElement("br"));$(id).appendChild(document.createTextNode(t))})}
+function render(){
+  const p=params(),sc=scen(),du=sc.du;
+  $("codes").textContent=sc.generic?"Код и ставки для этой группы не проверены: укажите их по своему товару.":`Код КНР: ${sc.cn} · код ЕАЭС: ${sc.eaeu} · ставки проверены 22.12.2026 (RATES.md)`;
+  $("kwrap").style.display=p.mfg?"":"none";$("qWrap").style.display=$("chan").value==="part"?"":"none";
+  const needQty=!!du.min;$("qtyWrap").style.display=needQty?"":"none";$("eurWrap").style.display=needQty?"":"none";
+  $("qtyLbl").textContent="Количество в год, "+(du.unit||"");
+  $("dutyHint").textContent=needQty?`Минимальная пошлина ${fmt(du.min,2)} EUR за ${du.unit==="кг"?"кг":"см³"}: если цена до и после ниже порога минимума, экономии на пошлине нет.`:"";
+  const smallOpt=$("chan").querySelector('option[value="small"]');smallOpt.disabled=p.mfg;
+  if(p.mfg&&$("chan").value==="small")$("chan").value="unk";
+  const ch=$("chan").value,unk=ch==="unk"&&!p.taxable,ks=chans(p),all=ks.map(k=>model(k,p));
+  const o=model(unk?"own":ch,p),pc=x=>fmt(x*100,1)+"%",mo=x=>x===null?NEED:money(x);
+  const ruKnown=o.ru!==null;
+  if(unk){
+    $("k1").textContent=rng(all.map(x=>x.pot),money);$("k2").textContent=rng(all.map(x=>x.H),money);
+    $("k3").textContent=ruKnown?rng(all.map(x=>x.ru),money):NEED;$("k4").textContent=rng(all.map(x=>x.share),pc);
+    $("k1s").textContent="Диапазон по способам экспорта. Уточните способ, чтобы сузить оценку.";
+  }else{
+    $("k1").textContent=money(o.pot);$("k2").textContent=money(o.H);$("k3").textContent=mo(o.ru);$("k4").textContent=pc(o.share);
+    $("k1s").textContent=p.taxable?"Возврат на дату отгрузки отменён: потенциала перехода нет.":o.pot<0.5?"Поставщик экспортирует сам и получает возврат полностью: лишнего налога из-за способа экспорта нет.":`При доле ${p.s}%: вам ≈ ${mo(o.buyer)}${p.ded?"":" с НДС"}, поставщику ≈ ${money(o.seller)}`;
+  }
+  const tot=o.H||1,seg=[[o.A,"var(--s-struct)","Не возвращается по закону"],[o.B,"var(--s-gap)","Теряется из-за способа экспорта или неполного возврата"]];
+  $("bar").style.display=unk?"none":"";$("barMsg").style.display=unk?"":"none";$("brk").style.display=unk?"none":"";$("lgd").style.display=unk?"none":"";
+  $("bar").innerHTML=seg.filter(x=>x[0]>0.5).map(x=>`<div style="width:${x[0]/tot*100}%;background:${x[1]}" title="${x[2]}: ${money(x[0])}"></div>`).join("");
+  $("bar").setAttribute("aria-label",seg.map(x=>x[2]+" "+money(x[0])).join("; "));
+  $("brk").innerHTML=`<tr><th>Компонент</th><th class="n">За год</th><th class="n">% инвойса</th></tr>`+
+    seg.map(x=>`<tr><td>${x[2]}</td><td class="n">${money(x[0])}</td><td class="n">${pc(x[0]/(p.amt||1))}</td></tr>`).join("")+
+    `<tr><td>Российские пошлина и НДС на китайский налог${p.ded?" (НДС вычитается, но отвлекает деньги)":""}</td><td class="n">${mo(o.ru)}</td><td class="n">${ruKnown?pc(o.ru/(p.amt||1)):""}</td></tr>`;
+  $("cmp").innerHTML=`<tr><th>Способ экспорта</th><th class="n">Кит. НДС в цене</th><th class="n">Потенциал перехода</th></tr>`+
+    ks.map((k,i)=>`<tr class="${k===ch?"cur":""}"><td>${CH[k]}${k==="part"?" ("+p.q+"%)":""}</td><td class="n">${pc(all[i].share)}</td><td class="n">${money(all[i].pot)}</td></tr>`).join("");
+  $("cmpWrap").style.display=p.taxable?"none":"";
+  const notes=[];
+  if(sc.note)notes.push(sc.note);
+  if(!ruKnown)notes.push($("duty").value===""?"Укажите пошлину РФ по ЕТТ ЕАЭС, чтобы посчитать российские платежи.":`Чтобы посчитать российские платежи, укажите количество (${du.unit}) и курс EUR: пошлина ${du.pct}%, но не менее ${fmt(du.min,2)} EUR за ${du.unit}.`);
+  if(p.mfg)notes.push("Завод (免抵退): возврат и зачёт считаются за налоговый период по всем продажам завода, весь зачёт периода нельзя привязать к одной поставке. Здесь грубая оценка по доле материалов; точный расчёт — по данным периода.");
+  else notes.push("Расчёт для торговой компании (免退, база — закупочная цена). Для завода выберите «Завод-производитель».");
+  if(p.r>p.v)notes.push("Ставка возврата не может превышать НДС на закупку: в расчёте использована ставка "+p.v+"%.");
+  if(ch==="small")notes.push("Оценка: входящий НДС малого налогоплательщика считается полностью вошедшим в его цену.");
+  if(ch==="mkt"||ch==="small"||ch==="buy")notes.push("Переход возможен, только если поставщик может и готов экспортировать от своего имени с возвратом. Без подтверждённой альтернативы это сценарий, а не экономия.");
+  setNote("note",notes);
+  clauses();
+}
+function syncRate(){const dt=$("dt").value||today();$("rhs").value=String(rateOn(scen(),dt))}
+function today(){const d=new Date();return d.toISOString().slice(0,10)}
+function setScen(i){cur=i;gen=null;$("duty").value=SC[i].du.pct;syncRate();
+  document.querySelectorAll("#scen button").forEach((b,j)=>b.setAttribute("aria-pressed",j===i));showCh();render();}
+function setCh(code){
+  const i=SC.findIndex(x=>chOf(x)===code);
+  if(i>=0){if(chOf(SC[cur])===code&&!gen){showCh();return}setScen(i);return}
+  const h=HS2.find(x=>x[0]===code);
+  gen={hs:code,nm:h[1],cn:"уточните",eaeu:"уточните",r:[["2026-01-01",13]],du:{pct:null},generic:true,
+    note:(code==="OTH"?"Прочие группы: ":"Группа "+code+": ")+"ставка возврата 13% подставлена по умолчанию; у части товаров она ниже или отменена. Уточните код, ставку возврата и пошлину по ЕТТ ЕАЭС."};
+  $("duty").value="";syncRate();
+  document.querySelectorAll("#scen button").forEach(b=>b.setAttribute("aria-pressed",false));showCh();render();}
+const vol=v=>v>=1000?fmt(v/1000,1)+" млрд $":fmt(v)+" млн $";
+const label=h=>(h[0]==="OTH"?"":h[0]+" · ")+h[1];
+function showCh(){const c=chOf(scen()),h=HS2.find(x=>x[0]===c)||HS2[HS2.length-1];$("hsq").value=label(h)+" — "+vol(h[2])}
+let hsAct=-1;
+function hsList(q){q=(q||"").trim().toLowerCase();const c=chOf(scen());
+  const items=HS2.filter(h=>!q||h[0].startsWith(q)||h[1].toLowerCase().includes(q));
+  $("hsl").innerHTML="";hsAct=-1;
+  items.forEach((h,i)=>{const li=document.createElement("li");li.setAttribute("role","option");li.dataset.c=h[0];if(h[0]===c)li.className="cur";
+    const t=document.createElement("span");t.textContent=label(h);const v=document.createElement("small");v.textContent=vol(h[2]);li.append(t,v);
+    li.addEventListener("mousedown",e=>{e.preventDefault();pick(h[0])});$("hsl").appendChild(li)});
+  if(!items.length){const li=document.createElement("li");li.textContent="Ничего не найдено";$("hsl").appendChild(li)}
+  $("hsl").hidden=false;$("hsq").setAttribute("aria-expanded","true")}
+function hsClose(){$("hsl").hidden=true;$("hsq").setAttribute("aria-expanded","false");showCh()}
+function pick(code){$("hsl").hidden=true;$("hsq").setAttribute("aria-expanded","false");$("hsq").blur();setCh(code)}
+$("hsq").addEventListener("focus",()=>{$("hsq").select();hsList("")});
+$("hsq").addEventListener("input",()=>hsList($("hsq").value));
+$("hsq").addEventListener("blur",()=>setTimeout(hsClose,100));
+$("hsq").addEventListener("keydown",e=>{const lis=[...$("hsl").querySelectorAll("li[data-c]")];
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();if($("hsl").hidden)hsList("");hsAct=Math.max(0,Math.min(lis.length-1,hsAct+(e.key==="ArrowDown"?1:-1)));lis.forEach((l,i)=>l.setAttribute("aria-selected",i===hsAct));if(lis[hsAct])lis[hsAct].scrollIntoView({block:"nearest"})}
+  else if(e.key==="Enter"){e.preventDefault();const l=lis[hsAct>=0?hsAct:0];if(l)pick(l.dataset.c)}
+  else if(e.key==="Escape"){hsClose();$("hsq").blur()}});
+SC.forEach((s,i)=>{const b=document.createElement("button");b.type="button";b.textContent=s.nm;b.title="HS "+s.hs+" · экспорт КНР в РФ 2025: "+fmt(s.v25)+" млн $";b.addEventListener("click",()=>setScen(i));$("scen").appendChild(b)});
+["amt","rhs","duty","sup","chan","pass","ded","vin","mar","vru","kmat","q","qty","eur"].forEach(id=>$(id).addEventListener("input",render));
+$("dt").addEventListener("input",()=>{syncRate();render()});
+$("dt").value=today();
+let lvl=4;
+function chart(){
+  const data=lvl===4?H4:H2,max=Math.max(...data.map(x=>x[2]));
+  $("chart").innerHTML="";
+  data.forEach(x=>{const el=document.createElement("div");el.className="hbar";el.tabIndex=0;
+    const si=SC.findIndex(s=>s.hs===x[0]);
+    el.innerHTML=`<div class="nm">${x[1]} <small>HS ${x[0]}${si>=0&&lvl===4?" · сценарий":""}</small></div><div class="track"><div class="fill" style="width:${x[2]/max*100}%"></div></div><div class="val">${fmt(x[2])}</div>`;
+    const tipText=`HS ${x[0]} ${x[1]}: ${fmt(x[2])} млн $ в 2025`+(x[3]?`; ${fmt(x[3])} млн $ в 2024 (${x[2]>=x[3]?"+":""}${fmt((x[2]/x[3]-1)*100,0)}%)`:"");
+    const tip=$("tip");
+    el.addEventListener("mousemove",e=>{tip.textContent=tipText;tip.style.opacity=1;tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY+14)+"px"});
+    el.addEventListener("mouseleave",()=>tip.style.opacity=0);
+    el.setAttribute("aria-label",tipText);
+    const go=lvl===2?()=>{setCh(x[0]);location.hash="#calc"}:si>=0?()=>{setScen(si);location.hash="#calc"}:null;
+    if(go){el.addEventListener("click",go);el.addEventListener("keydown",e=>{if(e.key==="Enter")go()})}
+    $("chart").appendChild(el)});
+}
+$("lvl4").addEventListener("click",()=>{lvl=4;$("lvl4").setAttribute("aria-pressed",true);$("lvl2").setAttribute("aria-pressed",false);chart()});
+$("lvl2").addEventListener("click",()=>{lvl=2;$("lvl2").setAttribute("aria-pressed",true);$("lvl4").setAttribute("aria-pressed",false);chart()});
+// Contract clause samples (EN / 中文), no auto-substitution until legal review.
+const CL=[
+ {t:"Цена при прямом экспорте с возвратом",en:"The Contract Price is independently agreed by the Parties. It assumes that the Seller will export the Goods in its own name and intends to claim the PRC export VAT rebate at the rate applicable to HS code [__________] on the export date. This assumption is a pricing basis only and is not a representation, warranty or guarantee by the Seller, the Buyer or any bank as to eligibility for, or the amount or timing of, the rebate.",
+  zh:"本合同价格由双方独立协商确定。价格测算假设卖方以自身名义出口货物，并拟就海关编码[__________]按出口日适用的退税率申报增值税出口退税。该假设仅作为定价基础，不构成卖方、买方或任何银行对退税资格、退税金额或退税时间的声明、保证或承诺。"},
+ {t:"Поставщик — отправитель по декларации",en:"The Seller shall export the Goods in its own name and shall be named as the domestic consignor (境内发货人) on the PRC export customs declaration. Export under customs documents of any third party is not permitted.",
+  zh:"卖方应以自身名义办理货物出口报关，并作为出口货物报关单上的境内发货人。不得借用任何第三方的报关单证出口。"},
+ {t:"Документы и согласование данных",en:"Within [__] days after the export date, the Seller shall provide the Buyer with the export declaration number and export date, together with any reconciliation reasonably required to demonstrate that the HS code, description, quantity and unit of measure stated in this Contract, the commercial invoice, the Seller's VAT invoices and the export declaration are consistent or can be reconciled. The Buyer is not required to verify the Seller's eligibility for, or the amount of, the rebate.",
+  zh:"卖方应在货物出口之日起[__]日内向买方提供出口报关单号、出口日期，以及在合理必要范围内证明本合同、商业发票、卖方增值税发票及出口报关单所列商品编码、品名、数量及计量单位一致或可以相互勾稽的资料。买方无义务核实卖方的退税资格或退税金额。"},
+ {t:"Изменение ставки возврата",en:"If the export VAT rebate rate applicable on the export date differs from the rate assumed in this Contract ([__]%), the Parties shall agree an adjusted price before shipment. After the export date, no unilateral price adjustment is permitted; any change requires a written agreement. Eligibility for, and the amount and timing of, the rebate are determined by the competent tax authority.",
+  zh:"如出口日适用的出口退税率与本合同假定的退税率（[__]%）不一致，双方应在装运前协商调整价格。出口日后，任何一方不得单方面调整价格；任何变更均须经双方书面同意。退税资格、退税金额和退税时间由主管税务机关依法确定。"},
+ {t:"Оплата со счёта покупателя",en:"Payments shall be made by the Buyer from its own bank account to the Seller's account stated in this Contract, quoting the Contract number. Payments by any third party, including payment agents, are not permitted.",
+  zh:"买方应从其自有银行账户向本合同所列卖方账户付款，并在付款附言中注明合同编号。不接受任何第三方（包括支付代理）付款。"}
+];
+let clausesDone=false;
+function clauses(){
+  if(clausesDone)return;clausesDone=true;const box=$("clauses");
+  CL.forEach((c,i)=>{const d=document.createElement("div");d.className="clause";
+    const h=document.createElement("b");h.textContent=(i+1)+". "+c.t;
+    const e=document.createElement("p");e.textContent=c.en;const z=document.createElement("p");z.className="zh";z.textContent=c.zh;
+    d.append(h,e,z);box.appendChild(d)});
+}
+$("cta").addEventListener("click",()=>$("dlg").showModal());
+chart();setScen(0);
+</script>
+</body>
+</html>
